@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about peer pressure, recognize it, and find positive ways to respond.">
+  <title>Make Your Own Choice | Peer Pressure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #647087;
+      --blue: #315ee8;
+      --blue-dark: #2449bd;
+      --pale: #eef3ff;
+      --line: #e5eaf2;
+      --white: #fff;
+      --page: #f8faff;
+      --radius: 22px;
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      scroll-behavior: smooth;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header { background: rgba(255,255,255,.92); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font: 800 1.15rem "Manrope", sans-serif; letter-spacing: -.5px; }
+    .brand span { color: var(--blue); }
+    .navlinks { display: flex; align-items: center; gap: 26px; color: #4f5b70; font-size: .93rem; }
+    .navlinks a:hover, .social a:hover { color: var(--blue); }
+    .menu { display: none; border: 0; background: var(--pale); color: var(--ink); padding: 9px 13px; border-radius: 10px; font: 600 .9rem "DM Sans"; }
+    .hero { padding: 88px 0 76px; background: radial-gradient(circle at 85% 15%, #dfe8ff 0, transparent 30%), linear-gradient(135deg,#f8faff,#eef3ff); }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 50px; align-items: center; }
+    .eyebrow { display: inline-flex; padding: 7px 13px; background: #e4ebff; color: var(--blue-dark); border-radius: 99px; font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    h1,h2,h3 { font-family: "Manrope", sans-serif; line-height: 1.15; letter-spacing: -.04em; }
+    h1 { font-size: clamp(2.8rem, 6vw, 4.8rem); margin: 20px 0; max-width: 700px; }
+    h1 em { color: var(--blue); font-style: normal; }
+    .lead { color: var(--muted); font-size: 1.12rem; max-width: 590px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; padding: 13px 19px; font-weight: 700; transition: .2s; }
+    .primary { background: var(--blue); color: white; box-shadow: 0 8px 20px #315ee833; }
+    .primary:hover { background: var(--blue-dark); transform: translateY(-2px); }
+    .secondary { background: white; border: 1px solid var(--line); }
+    .secondary:hover { border-color: var(--blue); }
+    .hero-card { background: white; border: 1px solid #e6ebf5; border-radius: 28px; padding: 30px; box-shadow: 0 24px 60px #253d7514; }
+    .hero-card .symbol { width: 54px; height: 54px; display: grid; place-items: center; background: var(--pale); color: var(--blue); border-radius: 16px; font-size: 1.5rem; }
+    .hero-card h3 { font-size: 1.45rem; margin: 20px 0 10px; }
+    .hero-card p { color: var(--muted); margin: 0; }
+    .mini-stat { display: flex; justify-content: space-between; gap: 16px; padding-top: 20px; margin-top: 22px; border-top: 1px solid var(--line); font-size: .9rem; }
+    .mini-stat strong { color: var(--blue); }
+    section { padding: 76px 0; }
+    .section-head { max-width: 650px; margin-bottom: 32px; }
+    .section-head h2 { font-size: clamp(2rem,4vw,3rem); margin: 12px 0; }
+    .section-head p { color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 25px; }
+    .card .number { color: var(--blue); font: 800 1rem "Manrope"; background: var(--pale); width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; }
+    .card h3 { font-size: 1.2rem; margin: 18px 0 8px; }
+    .card p { color: var(--muted); margin: 0; }
+    .tint { background: #f0f4ff; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .split h2 { font-size: clamp(2rem,4vw,3rem); margin: 12px 0 18px; }
+    .split p { color: var(--muted); }
+    .tip-list { display: grid; gap: 13px; }
+    .tip { display: flex; gap: 14px; background: white; border: 1px solid var(--line); padding: 16px; border-radius: 16px; }
+    .check { color: var(--blue); font-weight: 800; font-size: 1.1rem; }
+    .tip strong { display: block; margin-bottom: 2px; }
+    .tip span:last-child { color: var(--muted); font-size: .93rem; }
+    .quote { background: var(--ink); color: white; border-radius: 28px; padding: 38px; }
+    .quote p { font: 700 clamp(1.45rem,3vw,2.15rem) "Manrope"; letter-spacing: -.03em; margin: 0 0 14px; }
+    .quote small { color: #c1cbe0; }
+    .cta { text-align: center; background: linear-gradient(135deg,#315ee8,#587cf0); color: white; border-radius: 28px; padding: 52px 24px; }
+    .cta h2 { font-size: clamp(2rem,4vw,3rem); margin: 0 0 12px; }
+    .cta p { color: #e4eaff; max-width: 590px; margin: 0 auto 23px; }
+    .cta .btn { background: white; color: var(--blue-dark); }
+    footer { padding: 30px 0; border-top: 1px solid var(--line); background: white; }
+    .foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; color: var(--muted); font-size: .9rem; }
+    .social { display: flex; gap: 18px; font-weight: 600; }
+    @media (max-width: 760px) {
+      .nav { min-height: 68px; }
+      .menu { display: inline-block; }
+      .navlinks { display: none; position: absolute; top: 68px; left: 0; right: 0; background: white; padding: 18px 22px 22px; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 15px; }
+      .navlinks.open { display: flex; }
+      .hero { padding: 60px 0; }
+      .hero-grid,.split { grid-template-columns: 1fr; gap: 28px; }
+      .cards { grid-template-columns: 1fr; }
+      section { padding: 58px 0; }
+      .hero-card { padding: 24px; }
+      .quote { padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home">OWN<span>YOUR</span>CHOICE</a>
+      <button class="menu" id="menuButton" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav class="navlinks" id="navLinks" aria-label="Main navigation">
+        <a href="#about">What it is</a><a href="#types">Types</a><a href="#fitting-in">Fitting in</a><a href="#risky-choices">Risky choices</a><a href="#scenarios">Examples</a><a href="#respond">How to respond</a><a href="#support">Get support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Awareness • Confidence • Choice</span>
+          <h1>Your choices should be <em>your own.</em></h1>
+          <p class="lead">Peer pressure can make it difficult to speak up or make your own decisions. Learn how to recognize it, handle tough situations, and stay true to what matters to you.</p>
+          <div class="actions"><a class="btn primary" href="#respond">Find ways to respond</a><a class="btn secondary" href="#about">Learn about peer pressure</a></div>
+        </div>
+        <aside class="hero-card">
+          <div class="symbol">✦</div>
+          <h3>You have the right to say no.</h3>
+          <p>You do not have to do something just because other people are doing it. Good friends respect your boundaries and decisions.</p>
+          <div class="mini-stat"><span>A reminder worth keeping</span><strong>Stay true to you</strong></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">01 / Understand it</span>
+          <h2>What is peer pressure?</h2>
+          <p>Peer pressure is when people your age influence you to act, think, or make choices in a certain way. It can be direct, such as someone asking you to do something, or indirect, such as feeling like you need to fit in.</p>
+        </div>
+        <div class="quote">
+          <p>“You can belong without having to become someone you're not.”</p>
+          <small>A reminder about friendship and individuality</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="tint" id="types">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">02 / Recognize it</span>
+          <h2>Different forms of peer pressure</h2>
+          <p>Peer pressure does not always look the same. Recognizing how it happens can help you decide what to do next.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="number">01</div><h3>Direct pressure</h3><p>Someone openly encourages, dares, or pushes you to do something you may not want to do.</p></article>
+          <article class="card"><div class="number">02</div><h3>Indirect pressure</h3><p>You feel pushed to follow what others are doing because you want to fit in or avoid being left out.</p></article>
+          <article class="card"><div class="number">03</div><h3>Positive pressure</h3><p>Friends encourage you to make healthy choices, work toward goals, or try something that helps you grow.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="fitting-in">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">03 / Belonging</span>
+          <h2>Peer pressure and fitting in</h2>
+          <p>Wanting to fit in is a normal feeling, especially during the teenage years. Friends and classmates can influence the way teens dress, talk, act, and make decisions. Sometimes, that influence can make someone feel like they have to do something just because everyone else is doing it.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="number">01</div><h3>Being a follower</h3><p>A person may copy what their friends do because they are worried about being left out or judged.</p></article>
+          <article class="card"><div class="number">02</div><h3>Fear of missing out</h3><p>Someone may agree to something they are uncomfortable with because they want to be included in the group.</p></article>
+          <article class="card"><div class="number">03</div><h3>Choosing supportive friends</h3><p>Healthy friendships allow people to have different opinions and make their own choices without being made fun of.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tint" id="risky-choices">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">04 / Making safe decisions</span>
+          <h2>Peer pressure and risky choices</h2>
+          <p>Sometimes peer pressure can encourage teens to make choices that may affect their health, safety, or future. It is important to recognize pressure and understand that you can refuse to take part.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="number">01</div><h3>Vaping</h3><p>Some teens may feel pressured to try vaping because friends are doing it or because they think it will help them fit in. You can say no without needing to explain your decision.</p></article>
+          <article class="card"><div class="number">02</div><h3>Alcohol</h3><p>A group may encourage someone to drink at a party or gathering. Remember that you can choose not to drink and can leave a situation that makes you uncomfortable.</p></article>
+          <article class="card"><div class="number">03</div><h3>Other risky situations</h3><p>Pressure can also involve unsafe dares, breaking rules, bullying, or doing something that goes against your values. Pause, think about the consequences, and ask for help if needed.</p></article>
+        </div>
+        <p style="color:var(--muted); margin-top:20px; font-size:.92rem;">The goal is not to judge people who may be dealing with these situations. The goal is to understand how pressure works and support safer decisions.</p>
+      </div>
+    </section>
+
+    <section id="scenarios">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">05 / Real-life examples</span>
+          <h2>What could peer pressure look like?</h2>
+          <p>These everyday examples show how pressure can happen and how someone might respond while keeping their own boundaries.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="number">A</div><h3>The group chat</h3><p>Your friends are making fun of a classmate and expect you to join in. You could choose not to participate, change the subject, or check in with the classmate privately.</p></article>
+          <article class="card"><div class="number">B</div><h3>At a gathering</h3><p>Someone offers you a vape or alcohol and says everyone is trying it. You can respond, “No thanks, I'm not interested,” and spend time with someone who respects your answer.</p></article>
+          <article class="card"><div class="number">C</div><h3>Trying to fit in</h3><p>Your friends want you to skip an activity or break a rule so you can stay with them. You can say, “I'm going to sit this one out,” and make the choice that feels right to you.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="respond">
+      <div class="wrap split">
+        <div>
+          <span class="eyebrow">06 / Take action</span>
+          <h2>Ways to handle peer pressure</h2>
+          <p>You do not need a perfect response. A short, clear answer can be enough. If a situation feels unsafe or overwhelming, leave and reach out to someone you trust.</p>
+        </div>
+        <div class="tip-list">
+          <div class="tip"><span class="check">✓</span><div><strong>Be clear and confident</strong><span>Try saying, “No, that's not for me.”</span></div></div>
+          <div class="tip"><span class="check">✓</span><div><strong>Suggest another option</strong><span>Offer an activity everyone can feel comfortable with.</span></div></div>
+          <div class="tip"><span class="check">✓</span><div><strong>Spend time with supportive people</strong><span>Choose friends who respect your decisions and boundaries.</span></div></div>
+          <div class="tip"><span class="check">✓</span><div><strong>Talk to someone you trust</strong><span>A parent, teacher, counselor, or another trusted adult can help.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tint" id="support">
+      <div class="wrap">
+        <div class="cta">
+          <h2>You don't have to figure it out alone.</h2>
+          <p>If you are being pressured, bullied, or made to feel unsafe, talk with a trusted adult. Asking for support is a strong step.</p>
+          <a class="btn" href="https://www.stopbullying.gov/" target="_blank" rel="noopener noreferrer">Visit StopBullying.gov</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© <span id="year"></span> Own Your Choice · Peer pressure awareness</span>
+      <div class="social" aria-label="Social media links">
+        <!-- Replace the # symbols with your real profile URLs. -->
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="TikTok">TikTok</a>
+        <a href="#" aria-label="YouTube">YouTube</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+    }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
